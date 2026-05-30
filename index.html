@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>ECAT Pro | UET Peshawar Entry Test Practice</title>
+  <meta name="description" content="Free ECAT/EATA practice portal for UET Peshawar. Practice Physics, Maths, Chemistry & English with 3000+ MCQs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div id="app">
+  <div class="topbar" id="topbar">
+    <div class="topbar-logo">UET</div>
+    <div>
+      <div class="topbar-title">ECAT Pro</div>
+      <div class="topbar-sub">UET Peshawar Practice Portal</div>
+    </div>
+    <div id="topbar-timer"><i class="fas fa-clock" style="font-size:.85rem;margin-right:4px;"></i><span id="timer-text">90:00</span></div>
+  </div>
+
+  <!-- ══ SCREEN 1: MODE SELECTION ══ -->
+  <div id="screen-mode" class="screen active">
+
+    <div class="hero-card">
+      <div class="hero-label">UET Peshawar · 2026</div>
+      <div class="hero-title">ECAT / EATA<br>Practice Portal</div>
+      <div class="hero-desc">3000+ MCQs · Timed Sessions · Instant Results</div>
+      <div class="hero-badges">
+        <span class="badge"><i class="fas fa-bolt" style="margin-right:4px;"></i>Free Access</span>
+        <span class="badge"><i class="fas fa-book" style="margin-right:4px;"></i>Official Pattern</span>
+        <span class="badge"><i class="fas fa-mobile-alt" style="margin-right:4px;"></i>Mobile Friendly</span>
+      </div>
+    </div>
+
+    <!-- Full Mock -->
+    <div class="sec-head">Full Exam</div>
+    <div class="mock-card" id="card-full" onclick="selectMode('Full')">
+      <div class="mock-card-title"><i class="fas fa-file-alt" style="margin-right:8px;"></i>Full Mock Test</div>
+      <div class="mock-card-sub">100 Questions · 90 Minutes · UET Standard Ratio</div>
+      <div class="mock-pills">
+        <span class="mock-pill">Maths 40%</span>
+        <span class="mock-pill">Physics 35%</span>
+        <span class="mock-pill">Chem 15%</span>
+        <span class="mock-pill">English 10%</span>
+      </div>
+    </div>
+
+    <!-- Subject wise -->
+    <div class="sec-head" style="margin-top:4px;">Practice by Subject</div>
+    <div class="sub-grid">
+      <div class="sub-card" id="card-Mathematics" onclick="selectMode('Mathematics')">
+        <div class="sub-icon icon-math">📐</div>
+        <div class="sub-name">Mathematics</div>
+        <div class="sub-count">50 Questions</div>
+      </div>
+      <div class="sub-card" id="card-Physics" onclick="selectMode('Physics')">
+        <div class="sub-icon icon-physics">⚡</div>
+        <div class="sub-name">Physics</div>
+        <div class="sub-count">50 Questions</div>
+      </div>
+      <div class="sub-card" id="card-Chemistry" onclick="selectMode('Chemistry')">
+        <div class="sub-icon icon-chem">🧪</div>
+        <div class="sub-name">Chemistry</div>
+        <div class="sub-count">50 Questions</div>
+      </div>
+      <div class="sub-card" id="card-English" onclick="selectMode('English')">
+        <div class="sub-icon icon-eng">📝</div>
+        <div class="sub-name">English</div>
+        <div class="sub-count">50 Questions</div>
+      </div>
+    </div>
+
+    <!-- Test Settings -->
+    <div class="sec-head">Test Settings</div>
+    <div class="settings-card">
+      <div class="setting-item">
+        <label for="time-input">Time (minutes):</label>
+        <input type="number" id="time-input" min="1" max="300" value="90" step="1">
+      </div>
+      <div class="setting-item">
+        <label for="questions-input">Number of Questions:</label>
+        <input type="number" id="questions-input" min="1" max="1000" value="100" step="1">
+      </div>
+    </div>
+
+    <button class="btn-start" id="btn-start" onclick="initiateTest()">
+      <i class="fas fa-play" style="margin-right:8px;"></i>START <span id="mode-label"></span> TEST
+    </button>
+  </div>
+
+  <!-- ══ SCREEN 2: TEST ══ -->
+  <div id="screen-test" class="screen">
+
+    <!-- Stats Strip -->
+    <div class="stats-strip">
+      <div class="stat-pill">
+        <span class="val" id="stat-answered">0</span>
+        <span class="lbl">Answered</span>
+      </div>
+      <div class="stat-pill">
+        <span class="val" id="stat-skipped">0</span>
+        <span class="lbl">Skipped</span>
+      </div>
+      <div class="stat-pill">
+        <span class="val" id="stat-remaining">0</span>
+        <span class="lbl">Remaining</span>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="q-progress-wrap">
+      <div class="q-progress-row">
+        <span id="q-num">Question 1</span>
+        <span id="q-total">of 100</span>
+      </div>
+      <div class="q-progress-bar">
+        <div class="q-progress-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- Question Card -->
+    <div class="card" id="q-card">
+      <div id="q-subject-tag" class="q-subject-tag"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="opts-list" id="opts-list"></div>
+    </div>
+
+    <!-- Nav -->
+    <div class="nav-row">
+      <button class="btn-skip" onclick="skipQuestion()"><i class="fas fa-forward" style="margin-right:6px;"></i>Skip</button>
+      <button class="btn-next" onclick="nextQuestion()">Save & Next <i class="fas fa-chevron-right" style="margin-left:4px;"></i></button>
+    </div>
+
+    <button class="btn-submit" onclick="confirmSubmit()">
+      <i class="fas fa-check-double" style="margin-right:8px;"></i>Submit Test
+    </button>
+  </div>
+
+  <!-- ══ SCREEN 3: RESULTS ══ -->
+  <div id="screen-result" class="screen">
+
+    <div class="result-hero" id="result-hero">
+      <div class="result-pct" id="result-pct">--<sup>%</sup></div>
+      <div class="result-grade" id="result-grade">–</div>
+      <div class="result-msg" id="result-msg">–</div>
+    </div>
+
+    <div class="result-grid">
+      <div class="result-stat correct">
+        <span class="v" id="r-correct">0</span>
+        <span class="k">✓ Correct</span>
+      </div>
+      <div class="result-stat wrong">
+        <span class="v" id="r-wrong">0</span>
+        <span class="k">✗ Wrong</span>
+      </div>
+      <div class="result-stat skipped">
+        <span class="v" id="r-skipped">0</span>
+        <span class="k">→ Skipped</span>
+      </div>
+      <div class="result-stat total">
+        <span class="v" id="r-total">0</span>
+        <span class="k">Total Qs</span>
+      </div>
+    </div>
+
+    <!-- Subject Breakdown -->
+    <div class="card" id="r-breakdown" style="display:none;">
+      <div class="sec-head" style="margin-bottom:4px;">Subject Breakdown</div>
+      <div id="breakdown-list"></div>
+    </div>
+
+    <button class="btn-restart" onclick="restart()">
+      <i class="fas fa-redo" style="margin-right:8px;"></i>Take Another Test
+    </button>
+  </div>
+</div>
+
+<!-- Confirm Submit Modal -->
+<div class="overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-icon">⚠️</div>
+    <h3>Submit Test?</h3>
+    <p>You still have time remaining. Are you sure you want to submit and see your results?</p>
+    <div class="modal-btns">
+      <button class="modal-cancel" onclick="closeModal()">Continue</button>
+      <button class="modal-confirm" onclick="submitTest()">Submit</button>
+    </div>
+  </div>
+</div>
+<script src="script.js"></script>
+<script src="questions.js"></script>
+</body>
+</html>
