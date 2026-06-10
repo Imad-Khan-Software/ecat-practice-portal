@@ -2,6 +2,8 @@
 
 ECAT Pro is a modern, high-performance web application designed to help engineering aspirants in Pakistan prepare efficiently for the UET Peshawar ECAT/ETEA entry test. The portal simulates real exam environments with a database of top-tier MCQs across Mathematics, Physics, Chemistry, and English grammar.
 
+LIVE DEMO: https://imad-khan-software.github.io/ecat-practice-portal/
+
 ## 🚀 Key Features
 
 * **Dual Testing Modes:** * **Full Mock Exam:** Simulates the comprehensive 100-question entry test configuration.
